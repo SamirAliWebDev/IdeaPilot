@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "cool-drive-471212-v0"
+  },
+  "targets": {
+    "cool-drive-471212-v0": {
+      "hosting": {
+        "cool-drive-471212-v0-4c0a2": [
+          "cool-drive-471212-v0"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

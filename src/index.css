@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@theme {
+  /* 222831 */
+  --color-dark: #222831;
+  /* 393e46 */
+  --color-medium: #393e46;
+  /* 948979 */
+  --color-muted: #948979;
+  /* DFD0B8 */
+  --color-light: #DFD0B8;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    font-family: var(--font-sans);
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Navbar specific dark background */
+.navbar {
+  background-color: var(--color-dark);
+}
+
+/* Glowing effect animation */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px #DFD0B8, 0 0 10px #DFD0B8, 0 0 15px #DFD0B8;
+  }
+  50% {
+    box-shadow: 0 0 10px #DFD0B8, 0 0 20px #DFD0B8, 0 0 30px #DFD0B8;
+  }
+}
+
+/* Pulse animation for cards */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(223, 208, 184, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(223, 208, 184, 0);
+  }
+}
+
+/* Feature card hover effect */
+.feature-card:hover {
+  animation: pulse-glow 1.5s infinite;
+}
+
+/* Pricing card hover effect */
+.pricing-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Button glow effect */
+.btn-glow:hover {
+  box-shadow: 0 0 20px rgba(223, 208, 184, 0.4);
+}
+
+/* Smooth flowing gradient border animation */
+@keyframes borderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 100%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 0%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-border-flow {
+  background-size: 300% 300%;
+  background-image: linear-gradient(
+    90deg,
+    #DFD0B8 0%,
+    #E8DCC8 25%,
+    #948979 50%,
+    #E8DCC8 75%,
+    #DFD0B8 100%
+  );
+  animation: borderFlow 4s ease-in-out infinite;
+}
+
+/* Smooth rotating line border animation */
+@keyframes rotateLine {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Prevent horizontal overflow on mobile */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Ensure images and embeds don't overflow */
+img, video, svg, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Animated glowing border rotation */
+@keyframes glowRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-glow-rotate {
+  animation: glowRotate 3s linear infinite;
+  filter: blur(3px);
+}
+
+/* Glowing border mask effect */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background: conic-gradient(from 0deg, #DFD0B8, #E8DCC8, #DFD0B8, #E8DCC8, #DFD0B8);
+  border-radius: 1.5rem;
+  animation: glowRotate 3s linear infinite;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #393e46;
+  border-radius: 1.5rem;
+  z-index: -1;
+}
+
+/* Markdown styling */
+.prose {
+  color: #DFD0B8;
+}
+
+.prose h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #DFD0B8;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose h2 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #DFD0B8;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #948979;
+  padding-bottom: 0.25rem;
+}
+
+.prose p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.prose strong {
+  color: #DFD0B8;
+  font-weight: 700;
+}
+
+.prose ul {
+  list-style-type: disc;
+  margin-left: 1.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose ol {
+  list-style-type: decimal;
+  margin-left: 1.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose a {
+  color: #DFD0B8;
+  text-decoration: underline;
+}
+
+.prose hr {
+  border-color: #948979;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.prose blockquote {
+  border-left: 3px solid #DFD0B8;
+  padding-left: 1rem;
+  font-style: italic;
+  color: #948979;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #222831;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #948979;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #DFD0B8;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #948979 #222831;
+}
